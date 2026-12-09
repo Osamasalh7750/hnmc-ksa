@@ -151,3 +151,25 @@ html[lang="ar"] .hero-copy h1 { max-width: 24ch; font-size: clamp(2.1rem, 3.9vw,
 .footer-contact a.fc:hover { color: var(--c-white); }
 .footer-contact .fc .ico { width: 20px; height: 20px; flex: none; margin-block-start: 0.2em; color: var(--c-sage-200); }
 .footer-contact .fc:focus-visible { outline: 2px solid var(--c-sage-200); outline-offset: 3px; border-radius: 4px; }
+
+/* --- Round 5 edits --- */
+/* 2) hero headline: exactly two lines at every width (size follows the column width) */
+.hero-copy { container-type: inline-size; }
+.hero-copy h1 .k-line { white-space: nowrap; }
+html[lang="en"] .hero-copy h1 { max-width: none; font-size: clamp(1.45rem, 8.4cqi, 4.2rem); }
+html[lang="ar"] .hero-copy h1 { max-width: none; font-size: clamp(1.5rem, 7.2cqi, 3.5rem); }
+/* 3) logo a little bigger */
+.portal-crest { width: 96px; height: 98px; padding: 13px; }
+.brand-mark { width: 56px; height: 58px; }
+.footer-brand-mark { width: 60px; height: 62px; }
+@media (max-width: 960px) { .brand-mark { width: 46px; height: 48px; } }
+@media (max-width: 600px) { .portal-crest { width: 76px; height: 78px; padding: 10px; } }
+/* 4+5) one-line section headings (wrap normally on phones) */
+@media (min-width: 900px) {
+  .h-oneline { max-width: none !important; white-space: nowrap; }
+  html[lang="en"] .editorial-copy h2.h-oneline { font-size: clamp(1.1rem, 2.05vw, 1.85rem); }
+  html[lang="ar"] .editorial-copy h2.h-oneline { font-size: clamp(1.05rem, 1.9vw, 1.7rem); }
+  html[lang="en"] .sec-head h2.h-oneline { font-size: clamp(1.1rem, 2.15vw, 1.95rem); }
+  html[lang="ar"] .sec-head h2.h-oneline { font-size: clamp(1rem, 1.5vw, 1.35rem); }
+}
+.h-bold { -webkit-text-stroke: 0.028em currentColor; paint-order: stroke fill; }
