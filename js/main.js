@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Home Medical Nursing Company (HNMC) — Vanilla JavaScript
+   Home Healthcare Medical Company (HNMC) — Vanilla JavaScript
    - Bilingual AR (RTL) / EN (LTR) switch with localStorage persistence
    - Luminous header state & accessible full-screen mobile drawer
    - Interactive Care Stage tabs on Home (full keyboard & ARIA support)
@@ -58,6 +58,10 @@
 
     document.querySelectorAll('[data-aria-ar][data-aria-en]').forEach((el) => {
       el.setAttribute('aria-label', isEn ? el.dataset.ariaEn : el.dataset.ariaAr);
+    });
+
+    document.querySelectorAll('[data-alt-ar][data-alt-en]').forEach((el) => {
+      el.setAttribute('alt', isEn ? el.dataset.altEn : el.dataset.altAr);
     });
 
     try {
@@ -314,14 +318,14 @@
 
       const lines = isEn
         ? [
-            'Hello Home Medical Nursing Company,',
+            'Hello Home Healthcare Medical Company,',
             `Name: ${nameVal}`,
             `Mobile: ${phoneVal}`,
             `Service requested: ${serviceLabel}`,
             detailsVal ? `Details: ${detailsVal}` : ''
           ].filter(Boolean)
         : [
-            'السلام عليكم شركة التمريض المنزلي الطبية،',
+            'السلام عليكم شركة الرعاية الصحية المنزلية الطبية،',
             `الاسم: ${nameVal}`,
             `رقم الجوال: ${phoneVal}`,
             `الخدمة المطلوبة: ${serviceLabel}`,

@@ -136,3 +136,18 @@ html[dir="ltr"] .m-progress { transform-origin: 0 50%; }
 
 /* Arabic hero headline: avoid a one-word orphan line */
 html[lang="ar"] .hero-copy h1 { max-width: 24ch; font-size: clamp(2.1rem, 3.9vw, 3.5rem); }
+
+/* --- Round 4 fixes (mobile bar) --- */
+/* white strip: body bg showed under the footer; move the bar clearance into the footer */
+@media (max-width: 767px) {
+  body { padding-block-end: 0; background: var(--c-teal-950); }
+  .site-footer { padding-block-end: calc(2rem + 62px + env(safe-area-inset-bottom, 0px)); }
+  .mobile-bar .ico { width: 20px; height: 20px; flex: none; }
+}
+
+/* --- Round 4: footer contact list with inline icons (icon at the start side: right in AR, left in EN) --- */
+.footer-contact { list-style: none; display: flex; flex-direction: column; gap: 0.85rem; }
+.footer-contact .fc { display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.9rem; line-height: 1.6; color: var(--c-on-dark-muted); transition: color .25s; }
+.footer-contact a.fc:hover { color: var(--c-white); }
+.footer-contact .fc .ico { width: 20px; height: 20px; flex: none; margin-block-start: 0.2em; color: var(--c-sage-200); }
+.footer-contact .fc:focus-visible { outline: 2px solid var(--c-sage-200); outline-offset: 3px; border-radius: 4px; }
