@@ -714,7 +714,7 @@ html[dir="ltr"] .portal-main {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 24%;
+  object-position: 42% 24%;
 }
 
 /* Layer Z=+44px: Floating Caring Hands Cameo */
@@ -779,6 +779,8 @@ html[dir="ltr"] .portal-main {
 .portal-crest img { width: 100%; height: 100%; object-fit: contain; }
 
 @media (max-width: 960px) {
+  .hero-sanctuary .sanctuary-canvas { display: none; }
+  .sec--teal .sanctuary-canvas { opacity: 0.4; }
   .hero-grid { grid-template-columns: 1fr; gap: 3rem; }
   .hero-visual { padding-inline: 0.75rem; }
   .portal-cameo { inset-inline-start: -6px; }

@@ -140,6 +140,7 @@
     }
 
     function drawFrame() {
+      if (width <= 1 || height <= 1 || canvas.offsetParent === null) return;
       ctx.clearRect(0, 0, width, height);
 
       const isRtl = document.documentElement.dir === 'rtl';

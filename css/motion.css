@@ -126,3 +126,13 @@ html[dir="ltr"] .m-progress { transform-origin: 0 50%; }
   .m-progress { display: none; }
   .m-on:not(.m-scrolled) .mobile-bar { transform: none; }
 }
+
+/* Fix: line-mask (overflow:hidden) clipped the dots under final ya "ي" / descenders in Arabic headings */
+.k-line { padding-block: 0.14em 0.34em; margin-block: -0.14em -0.34em; }
+
+/* Philosophy closing line */
+.philosophy-close { margin-block-start: 1.4rem; padding-block-start: 1.1rem; border-block-start: 1px solid rgba(20, 86, 93, 0.18);
+  font-family: var(--f-heading); font-weight: 600; font-size: 1.12em; line-height: 1.7; color: var(--c-teal-800); }
+
+/* Arabic hero headline: avoid a one-word orphan line */
+html[lang="ar"] .hero-copy h1 { max-width: 24ch; font-size: clamp(2.1rem, 3.9vw, 3.5rem); }
