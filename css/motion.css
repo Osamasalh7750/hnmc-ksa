@@ -188,3 +188,9 @@ html[lang="ar"] .hero-copy h1 { font-size: clamp(0.8rem, 3.9cqi, 3rem); }
 html[lang="ar"] .sanctuary-quote blockquote { font-size: clamp(0.8rem, 3.5cqi, 2.4rem); }
 html[lang="en"] .sanctuary-quote blockquote { font-size: clamp(0.85rem, 5.2cqi, 3rem); }
 html[lang="en"] .hero-copy h1 { font-size: clamp(0.85rem, 5.3cqi, 3.4rem); }
+
+/* --- Round 6b: bilingual brand sub-label (EN name under the Arabic one, Arabic under the English one) --- */
+html[lang="en"] .brand-sub { letter-spacing: 0; text-transform: none; font-family: var(--f-body-ar); font-size: 0.72rem; }
+html[lang="ar"] .brand-sub { letter-spacing: 0.06em; }
+.brand-sub .t-ar { direction: ltr; unicode-bidi: isolate; }
+html[lang="ar"] .brand-sub { text-align: start; }
