@@ -173,3 +173,18 @@ html[lang="ar"] .hero-copy h1 { max-width: none; font-size: clamp(1.5rem, 7.2cqi
   html[lang="ar"] .sec-head h2.h-oneline { font-size: clamp(1rem, 1.5vw, 1.35rem); }
 }
 .h-bold { -webkit-text-stroke: 0.028em currentColor; paint-order: stroke fill; }
+
+/* --- Round 6 edits --- */
+/* 3) hero headline: one line at every width, no highlighted word */
+html[lang="en"] .hero-copy h1 { font-size: clamp(1rem, 5.3cqi, 3.4rem); }
+html[lang="ar"] .hero-copy h1 { font-size: clamp(1rem, 4.4cqi, 3rem); }
+/* 2) quote: one line + larger sub-line */
+.sanctuary-quote-inner { max-width: 1040px; width: 100%; container-type: inline-size; }
+.sanctuary-quote blockquote { white-space: nowrap; }
+html[lang="en"] .sanctuary-quote blockquote { font-size: clamp(1rem, 5.2cqi, 3rem); }
+html[lang="ar"] .sanctuary-quote blockquote { font-size: clamp(1rem, 4.3cqi, 2.7rem); }
+.sanctuary-quote cite { font-size: clamp(1rem, 2.6cqi, 1.4rem); font-weight: 700; letter-spacing: 0.04em; text-shadow: 0 2px 16px rgba(4, 22, 24, 0.55); }
+html[lang="ar"] .hero-copy h1 { font-size: clamp(0.8rem, 3.9cqi, 3rem); }
+html[lang="ar"] .sanctuary-quote blockquote { font-size: clamp(0.8rem, 3.5cqi, 2.4rem); }
+html[lang="en"] .sanctuary-quote blockquote { font-size: clamp(0.85rem, 5.2cqi, 3rem); }
+html[lang="en"] .hero-copy h1 { font-size: clamp(0.85rem, 5.3cqi, 3.4rem); }
