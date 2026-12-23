@@ -27,13 +27,10 @@
   /* ------------------------------------------------------------------------
      1. Language Switch (AR RTL primary / EN LTR)
      ------------------------------------------------------------------------ */
+  // Each language now lives on its own URL (Arabic at /, English at /en/),
+  // so the page's own <html lang> decides which language is shown.
   function getSavedLang() {
-    try {
-      const saved = localStorage.getItem(LANG_KEY);
-      return saved === 'en' ? 'en' : 'ar';
-    } catch {
-      return 'ar';
-    }
+    return html.lang === 'en' ? 'en' : 'ar';
   }
 
   function applyLanguage(lang) {
@@ -75,7 +72,15 @@
 
   document.querySelectorAll('[data-lang-toggle]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      applyLanguage(html.lang === 'ar' ? 'en' : 'ar');
+      const target = html.lang === 'ar' ? 'en' : 'ar';
+      const alt = document.querySelector(`link[rel="alternate"][hreflang="${target}"]`);
+      try { localStorage.setItem(LANG_KEY, target); } catch { /* ignore */ }
+      if (alt) {
+        const u = new URL(alt.href);
+        window.location.assign(u.pathname + window.location.search + window.location.hash);
+      } else {
+        applyLanguage(target);
+      }
     });
   });
 
