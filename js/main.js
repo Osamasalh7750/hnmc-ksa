@@ -15,7 +15,7 @@
    * Leave empty ('') for static WhatsApp message preparation mode.
    * Drop in a Formspree, Web3Forms, or Cloudflare Worker URL later to submit directly.
    */
-  const FORM_ENDPOINT = '';
+  const FORM_ENDPOINT = 'https://formsubmit.co/ajax/info@hnmcksa.com';
 
   const WHATSAPP_NUMBER = '966557633222';
   const LANG_KEY = 'hnmc_lang';
@@ -344,10 +344,15 @@
               phone: phoneVal,
               service: serviceLabel,
               details: detailsVal,
-              language: html.lang
+              language: html.lang,
+              _subject: 'طلب جديد من الموقع — ' + nameVal,
+              _template: 'table',
+              _captcha: 'false',
+              _honey: (form.querySelector('[name="_honey"]') || {}).value || ''
             })
           });
-          if (!res.ok) throw new Error('Request failed');
+          const out = await res.json().catch(() => ({}));
+          if (!res.ok || out.success === 'false' || out.success === false) throw new Error('Request failed');
           outputTitle.innerHTML =
             '<span class="t-ar">تم استلام طلبكم بنجاح. سنتواصل معكم قريباً.</span>' +
             '<span class="t-en">Your request has been received. We will contact you shortly.</span>';
@@ -357,13 +362,13 @@
           outputBox.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'nearest' });
           return;
         } catch {
-          // Fall through to honest WhatsApp preparation
+          // Could not send: fall through to the WhatsApp fallback below
         }
       }
 
       outputTitle.innerHTML =
-        '<span class="t-ar">رسالتكم جاهزة للمراجعة — لم يُرسل شيء بعد. اضغطوا الزر أدناه لفتحها في واتساب.</span>' +
-        '<span class="t-en">Your message is ready to review — nothing has been sent yet. Click below to open it in WhatsApp.</span>';
+        '<span class="t-ar">تعذّر إرسال الطلب الآن. يمكنكم إرساله عبر واتساب بالضغط على الزر أدناه، أو الاتصال بنا على 055 763 3222.</span>' +
+        '<span class="t-en">We could not send your request right now. You can send it via WhatsApp using the button below, or call us on 055 763 3222.</span>';
       outputPre.textContent = messageText;
       waSendLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(messageText)}`;
       outputBox.classList.add('is-visible');
